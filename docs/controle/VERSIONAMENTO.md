@@ -5,6 +5,7 @@
 - A suíte estrutural rejeita `runScript` sem arquivo e `runFlow` sem arquivo ou lista de comandos. Também rejeita um `runFlow` que define as duas opções.
 - A validação percorre subfluxos inline e verifica os caminhos estáticos em `samples/`. Os caminhos interpolados são resolvidos pelo Maestro em tempo de execução.
 - A matriz e o README descrevem o escopo da validação. A execução dos fluxos exige Android ou iOS.
+- Checkout 7.0.1 e setup-python 6.3.0 usam Node.js 24. A suíte estrutural roda com Python 3.12 e PyYAML 6.0.2 no GitHub Actions.
 
 ## MOBILE-QA 1.2.0 · 14/11/2026
 
