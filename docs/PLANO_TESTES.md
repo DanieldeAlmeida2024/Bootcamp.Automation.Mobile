@@ -12,7 +12,7 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 | ID | Validação | Resultado esperado |
 | --- | --- | --- |
 | YAML-01 | Analisar todos os `.yaml` e `.yml` | Metadados `appId`, separador e comandos bem formados |
-| YAML-02 | Resolver `runFlow` e `runScript` | Referência aponta para arquivo existente dentro de `samples/` |
+| YAML-02 | Validar `runFlow` e `runScript` | Comandos sem destino válido falham. Referências estáticas, inclusive dentro de `commands`, apontam para arquivos existentes em `samples/`. |
 | YAML-03 | Verificar `android-flow` e `ios-flow` | `clearState` e `assertVisible` estão definidos |
 | YAML-04 | Inspecionar fluxos avançados | Nenhum toque fictício em `Non existent view` |
 | FILE-01 | Verificar binários | Mantém `wikipedia.apk/zip`, remove `sample.apk/zip` duplicados |

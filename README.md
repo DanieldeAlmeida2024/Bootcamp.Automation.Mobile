@@ -27,6 +27,8 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 
 A CI confere estrutura YAML, identificadores de aplicativos, integridade das referências a scripts e subfluxos, presença de verificações no smoke test e ausência de binários redundantes. **Não executa Maestro em Android/iOS:** não há emulador configurado no pipeline. A aprovação desse CI não deve ser apresentada como teste mobile E2E aprovado.
 
+`runScript` precisa indicar um arquivo. `runFlow` pode indicar um arquivo ou declarar uma lista de `commands` no próprio fluxo. A validação confere também as referências estáticas dentro dessa lista. Caminhos com interpolação são resolvidos durante a execução do Maestro.
+
 ## Organização dos exemplos
 
 - `samples/android-flow.yaml` e `samples/ios-flow.yaml`: smoke tests com asserts.
