@@ -13,14 +13,42 @@ def referencias(objeto):
     elif isinstance(objeto, dict):
         for chave, valor in objeto.items():
             if chave in ("runFlow", "runScript"):
-                if isinstance(valor, str):
-                    yield valor
-                elif isinstance(valor, dict) and isinstance(valor.get("file"), str):
-                    yield valor["file"]
+                if chave == "runFlow" and isinstance(valor, dict) and "commands" in valor:
+                    if "file" in valor or not isinstance(valor["commands"], list):
+                        raise ValueError("runFlow inline requer uma lista commands sem file")
+                else:
+                    arquivo = valor.get("file") if isinstance(valor, dict) else valor
+                    if not isinstance(arquivo, str) or not arquivo.strip():
+                        raise ValueError(f"{chave} requer um caminho de arquivo não vazio")
+                    yield arquivo
             yield from referencias(valor)
 
 
 class TestesMaestro(unittest.TestCase):
+    def test_referencias_rejeita_comandos_malformados(self):
+        for comando in (
+            {"runFlow": {"when": {"visible": "Continuar"}}},
+            {"runFlow": " "},
+            {"runFlow": {"commands": "tapOn"}},
+            {"runFlow": {"file": "fluxo.yml", "commands": []}},
+            {"runScript": {"file": 42}},
+            {"runScript": None},
+        ):
+            with self.subTest(comando=comando), self.assertRaises(ValueError):
+                list(referencias([comando]))
+
+    def test_referencias_preserva_arquivo_e_fluxo_inline_aninhado(self):
+        comandos = [
+            {"runFlow": {"file": "fluxo.yml", "when": {"visible": "Continuar"}}},
+            {"runFlow": {"commands": [
+                {"runScript": {"file": "dados.js"}},
+                {"runFlow": "${output.fluxo}"},
+            ]}},
+        ]
+        self.assertEqual(
+            ["fluxo.yml", "dados.js", "${output.fluxo}"], list(referencias(comandos))
+        )
+
     def test_todos_fluxos_tem_documentos_yaml_validos(self):
         caminhos = sorted(SAMPLES.rglob("*.yaml")) + sorted(SAMPLES.rglob("*.yml"))
         self.assertGreaterEqual(len(caminhos), 10)
@@ -38,13 +66,14 @@ class TestesMaestro(unittest.TestCase):
     def test_subfluxos_e_scripts_referenciados_existem(self):
         for caminho in list(SAMPLES.rglob("*.yaml")) + list(SAMPLES.rglob("*.yml")):
             documentos = list(yaml.safe_load_all(caminho.read_text(encoding="utf-8")))
-            for referencia in referencias(documentos[1]):
-                if "${" in referencia:
-                    continue  # fluxo dinâmico: não pode ser resolvido estaticamente
-                destino = (caminho.parent / referencia).resolve()
-                with self.subTest(arquivo=str(caminho.relative_to(ROOT)), ref=referencia):
-                    self.assertTrue(destino.is_relative_to(SAMPLES.resolve()))
-                    self.assertTrue(destino.is_file(), f"Não encontrado: {destino}")
+            with self.subTest(arquivo=str(caminho.relative_to(ROOT))):
+                for referencia in referencias(documentos[1]):
+                    if "${" in referencia:
+                        continue  # fluxo dinâmico: não pode ser resolvido estaticamente
+                    destino = (caminho.parent / referencia).resolve()
+                    with self.subTest(ref=referencia):
+                        self.assertTrue(destino.is_relative_to(SAMPLES.resolve()))
+                        self.assertTrue(destino.is_file(), f"Não encontrado: {destino}")
 
     def test_smoke_realiza_assert_de_tela_apos_iniciar_app(self):
         for nome in ("android-flow.yaml", "ios-flow.yaml"):

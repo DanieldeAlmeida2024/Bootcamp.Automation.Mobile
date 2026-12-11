@@ -1,5 +1,11 @@
 # Versionamento — Bootcamp.Automation.Mobile
 
+## MOBILE-QA 1.2.1 · 11/12/2026
+
+- A suíte estrutural rejeita `runScript` sem arquivo e `runFlow` sem arquivo ou lista de comandos. Também rejeita um `runFlow` que define as duas opções.
+- A validação percorre subfluxos inline e verifica os caminhos estáticos em `samples/`. Os caminhos interpolados são resolvidos pelo Maestro em tempo de execução.
+- A matriz e o README descrevem o escopo da validação. A execução dos fluxos exige Android ou iOS.
+
 ## MOBILE-QA 1.2.0 · 14/11/2026
 
 - Troca a consulta pública ao JSONPlaceholder por fixture local determinística de usuário inexistente.
