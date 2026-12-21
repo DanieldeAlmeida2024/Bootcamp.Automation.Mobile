@@ -11,7 +11,7 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 
 | ID | Validação | Resultado esperado |
 | --- | --- | --- |
-| YAML-01 | Analisar todos os `.yaml` e `.yml` | Metadados `appId`, separador e comandos bem formados |
+| YAML-01 | Analisar todos os `.yaml` e `.yml` | Dois documentos por fluxo. O primeiro contém os metadados com `appId` e o segundo contém a lista de comandos. |
 | YAML-02 | Validar `runFlow` e `runScript` | Comandos sem destino válido falham. Referências estáticas, inclusive dentro de `commands`, apontam para arquivos existentes em `samples/`. |
 | YAML-03 | Verificar `android-flow` e `ios-flow` | `clearState` e `assertVisible` estão definidos |
 | YAML-04 | Inspecionar fluxos avançados | Nenhum toque fictício em `Non existent view` |
