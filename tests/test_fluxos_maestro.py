@@ -55,7 +55,7 @@ class TestesMaestro(unittest.TestCase):
         for caminho in caminhos:
             with self.subTest(fluxo=str(caminho.relative_to(ROOT))):
                 documentos = list(yaml.safe_load_all(caminho.read_text(encoding="utf-8")))
-                self.assertGreaterEqual(len(documentos), 2)
+                self.assertEqual(len(documentos), 2, "Esperados metadados e comandos no mesmo fluxo")
                 self.assertIsInstance(documentos[0], dict)
                 self.assertIn("appId", documentos[0])
                 self.assertIn(documentos[0]["appId"],

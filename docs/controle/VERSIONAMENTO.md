@@ -1,5 +1,9 @@
 # Versionamento — Bootcamp.Automation.Mobile
 
+## MOBILE-QA 1.2.2 · 21/12/2026
+
+- YAML-01 falha quando um fluxo contém mais de dois documentos YAML. Assim, um bloco de comandos após um segundo separador não passa silenciosamente pela validação estrutural.
+
 ## MOBILE-QA 1.2.1 · 11/12/2026
 
 - A suíte estrutural rejeita `runScript` sem arquivo e `runFlow` sem arquivo ou lista de comandos. Também rejeita um `runFlow` que define as duas opções.
