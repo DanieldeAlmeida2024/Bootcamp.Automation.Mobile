@@ -14,8 +14,8 @@ def referencias(objeto):
         for chave, valor in objeto.items():
             if chave in ("runFlow", "runScript"):
                 if chave == "runFlow" and isinstance(valor, dict) and "commands" in valor:
-                    if "file" in valor or not isinstance(valor["commands"], list):
-                        raise ValueError("runFlow inline requer uma lista commands sem file")
+                    if "file" in valor or not isinstance(valor["commands"], list) or not valor["commands"]:
+                        raise ValueError("runFlow inline requer uma lista commands não vazia e sem file")
                 else:
                     arquivo = valor.get("file") if isinstance(valor, dict) else valor
                     if not isinstance(arquivo, str) or not arquivo.strip():
@@ -29,6 +29,7 @@ class TestesMaestro(unittest.TestCase):
         for comando in (
             {"runFlow": {"when": {"visible": "Continuar"}}},
             {"runFlow": " "},
+            {"runFlow": {"commands": []}},
             {"runFlow": {"commands": "tapOn"}},
             {"runFlow": {"file": "fluxo.yml", "commands": []}},
             {"runScript": {"file": 42}},
